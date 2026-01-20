@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR FARMS | Premium White Oyster Mushrooms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Montserrat', sans-serif; color: #333; scroll-behavior: smooth; overflow-x: hidden; }
+        
+       /* UPDATED NAVIGATION BAR */
+nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 10px 5%; /* Reduced padding for mobile */
+    background: #fff; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    height: 60px; /* Fixed height ensures it doesn't disappear */
+}
+
+/* FIXED MENU ICON */
+.menu-icon {
+    font-size: 2.5rem; /* Larger for easy tapping on small screens */
+    cursor: pointer;
+    color: #2d4a22;
+    user-select: none;
+    display: block !important; /* Forces visibility */
+    padding: 5px;
+    line-height: 1;
+    z-index: 1100; /* Higher than the nav bar */
+}
+
+/* SIDE MENU FIX FOR VERY SMALL SCREENS */
+@media (max-width: 400px) {
+    .side-menu {
+        width: 80%; /* Wider menu for very small phones so text isn't cramped */
+        right: -85%; 
+    }
+    .logo {
+        font-size: 1.4rem; /* Shrinks logo slightly so it doesn't crowd the icon */
+    }
+}
+
+        /* SIDE DRAWER MENU */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -100%; /* Initially hidden off-screen */
+            width: 30%;
+            height: 100%;
+            background: #fff;
+            z-index: 2000;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.4s ease-in-out; /* Slow slide effect */
+            display: flex;
+            flex-direction: column;
+            padding: 80px 30px;
+        }
+        .side-menu.active {
+            right: 0; /* Slides into view */
+        }
+        .side-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* OVERLAY BACKGROUND */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1500;
+        }
+        .overlay.active { display: block; }
+
+        /* SLIDESHOW */
+        .slideshow-container { position: relative; height: 70vh; width: 100%; overflow: hidden; background: #f4f4f4; }
+        .slide { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; background-size: contain; background-repeat: no-repeat; background-position: center; display: flex; justify-content: center; align-items: center; }
+        .slide.active { opacity: 1; }
+
+        /* PRODUCT SECTION */
+        .products { padding: 60px 10%; text-align: center; background: #fff; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+        .product-card { border: 1px solid #eee; padding: 20px; border-radius: 15px; transition: 0.3s; background: #fff; }
+        .product-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.08); transform: translateY(-5px); }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+        .price { font-size: 1.4rem; color: #2d4a22; font-weight: 700; margin: 10px 0; }
+        .weight { color: #777; font-size: 0.9rem; }
+
+        /* BUTTONS */
+        .order-btn { background: #25D366; color: white; padding: 12px 25px; text-decoration: none; border-radius: 50px; display: inline-block; font-weight: bold; margin-top: 10px; transition: 0.3s; }
+        .order-btn:hover { background: #128C7E; }
+
+        /* RECIPES */
+        .recipes { padding: 60px 10%; background: #f9fbf8; text-align: center; }
+        .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .recipe-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .recipe-card img { width: 100%; height: 250px; object-fit: cover; }
+
+        footer { padding: 40px 5%; background: #2d4a22; color: white; text-align: center; }
+
+        @media (max-width: 768px) {
+            .slideshow-container { height: 50vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <nav>
+        <div class="logo">SR FARMS</div>
+        <div class="menu-icon" onclick="toggleMenu()">&#9776;</div> </nav>
+
+    <div class="side-menu" id="sideMenu">
+        <div class="close-btn" onclick="toggleMenu()">&times;</div>
+        <a href="#products" onclick="toggleMenu()">Products</a>
+        <a href="#recipes" onclick="toggleMenu()">Recipes</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <div class="slideshow-container">
+        <div class="slide active" style="background-image:url('./1.jpg');"></div>
+        <div class="slide" style="background-image: url('./3.jpg');"></div>
+    </div>
+
+    <section class="products" id="products">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">Our Products</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="./1.jpg" alt="White Oyster">
+                <h3>Fresh White Oyster</h3>
+                <p class="weight">200g</p>
+                <p class="price">₹100</p>
+                <a href="https://wa.me/916301634112?text=I%20want%20to%20order%20Fresh%20White%20Oyster" class="order-btn">Order Now</a>
+            </div>
+            <div class="product-card">
+                <img src="./pickle.jpg" alt="Mushroom Pickle">
+                <h3>Mushroom Pickle</h3>
+                <p class="weight">250g</p>
+                <p class="price">₹250</p>
+                <a href="https://wa.me/916301634112?text=I%20want%20to%20order%20Mushroom%20Pickle" class="order-btn">Order Now</a>
+            </div>
+            <div class="product-card">
+                <img src="https://www.chenabimpex.com/wp-content/uploads/2018/10/IMG_4312-edit.jpg" alt="Dry Mushroom">
+                <h3>Dry Mushrooms</h3>
+                <p class="weight">100g</p>
+                <p class="price">₹200</p>
+                <a href="https://wa.me/916301634112?text=I%20want%20to%20order%20Dry%20Mushrooms" class="order-btn">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="recipes" id="recipes">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">The Oyster Kitchen</h2>
+        <div class="recipe-grid">
+            <div class="recipe-card">
+                <img src="./curry2.webp" alt="Garlic Butter Sauté">
+                <div style="padding: 20px;">
+                    <h3>Roasted Oyster Mushrooms</h3>
+                    <p>Foolproof easy roasted recipe. Great chewy texture.</p>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="./curry1.jpg" alt="Mushroom Curry">
+                <div style="padding: 20px;">
+                    <h3>Desi Mushroom Curry</h3>
+                    <p>Rich onion-tomato gravy with local Indian spices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="logo" style="color: #fff; margin-bottom: 15px;">SR FARMS</div>
+        <address>Marvelly, Vatpally, Sangareddy, Telangana, 502270</address>
+        <p>WhatsApp: +91 6301634112</p>
+    </footer>
+
+    <script>
+        // TOGGLE MENU FUNCTION
+        function toggleMenu() {
+            const menu = document.getElementById('sideMenu');
+            const overlay = document.getElementById('overlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // SLIDESHOW SCRIPT
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function showNextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(showNextSlide, 2000);
+    </script>
+</body>
+</html>
